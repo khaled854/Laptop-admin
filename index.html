@@ -1,0 +1,2504 @@
+<<!DOCTYPE html>
+  <html lang="ar" dir="rtl">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaptopEG — لوحة التحكم</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet">
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #07090f;
+        --bg2: #0d1117;
+        --bg3: #161b27;
+        --card: #1a2035;
+        --card2: #202840;
+        --border: rgba(100, 130, 200, 0.14);
+        --border2: rgba(100, 130, 200, 0.28);
+        --accent: #4f8ef7;
+        --accent2: #3b6fd4;
+        --green: #22c55e;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #a78bfa;
+        --cyan: #22d3ee;
+        --text: #e2e8f0;
+        --text2: #8899bb;
+        --text3: #4a5568;
+        --font: 'Cairo', sans-serif;
+        --mono: 'JetBrains Mono', monospace;
+      }
+
+      html,
+      body {
+        height: 100%;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        font-size: 14px;
+        line-height: 1.6;
+        overflow: hidden;
+      }
+
+      body {
+        display: flex;
+      }
+
+      /* ── scrollbar ── */
+      ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: var(--card2);
+        border-radius: 3px;
+      }
+
+      /* ══════════════════════════════════════
+   SIDEBAR
+══════════════════════════════════════ */
+      #sidebar {
+        width: 230px;
+        min-width: 230px;
+        height: 100vh;
+        background: var(--bg2);
+        border-left: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        transition: width .25s, min-width .25s;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      #sidebar.mini {
+        width: 60px;
+        min-width: 60px;
+      }
+
+      .sb-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 18px 14px;
+        border-bottom: 1px solid var(--border);
+        min-height: 62px;
+      }
+
+      .sb-logo-icon {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        background: var(--accent);
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+
+      .sb-logo-text {
+        overflow: hidden;
+        white-space: nowrap;
+      }
+
+      .sb-logo-text .name {
+        font-size: 15px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .sb-logo-text .sub {
+        font-size: 10px;
+        color: var(--text3);
+        font-family: var(--mono);
+      }
+
+      #sidebar.mini .sb-logo-text {
+        display: none;
+      }
+
+      #sidebar nav {
+        flex: 1;
+        padding: 10px 8px;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+
+      .nav-section {
+        font-size: 9px;
+        font-weight: 700;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        padding: 8px 8px 4px;
+        white-space: nowrap;
+      }
+
+      #sidebar.mini .nav-section {
+        display: none;
+      }
+
+      .nb {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 10px;
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text2);
+        background: none;
+        border: none;
+        width: 100%;
+        text-align: right;
+        font-family: var(--font);
+        white-space: nowrap;
+        position: relative;
+        transition: background .15s, color .15s;
+      }
+
+      .nb:hover {
+        background: var(--card);
+        color: var(--text);
+      }
+
+      .nb.on {
+        background: rgba(79, 142, 247, .13);
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .nb.on::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 3px;
+        height: 18px;
+        background: var(--accent);
+        border-radius: 0 3px 3px 0;
+      }
+
+      .nb .ic {
+        font-size: 15px;
+        min-width: 20px;
+        text-align: center;
+      }
+
+      .nb .lbl {
+        flex: 1;
+      }
+
+      #sidebar.mini .nb .lbl {
+        display: none;
+      }
+
+      .nb .badge {
+        background: rgba(79, 142, 247, .2);
+        color: var(--accent);
+        font-size: 10px;
+        font-weight: 700;
+        padding: 1px 6px;
+        border-radius: 100px;
+        border: 1px solid rgba(79, 142, 247, .3);
+      }
+
+      #sidebar.mini .nb .badge {
+        display: none;
+      }
+
+      .sb-divider {
+        height: 1px;
+        background: var(--border);
+        margin: 6px 0;
+      }
+
+      .sb-bottom {
+        padding: 12px 10px;
+        border-top: 1px solid var(--border);
+      }
+
+      .lang-row {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 8px;
+      }
+
+      #sidebar.mini .lang-row {
+        display: none;
+      }
+
+      .lp {
+        flex: 1;
+        padding: 6px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: var(--text2);
+        border-radius: 8px;
+        cursor: pointer;
+        font-family: var(--font);
+        font-size: 12px;
+        font-weight: 600;
+        transition: all .15s;
+        text-align: center;
+      }
+
+      .lp.on {
+        background: rgba(79, 142, 247, .15);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .user-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 4px;
+      }
+
+      .user-av {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        background: var(--accent);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .user-txt .un {
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .user-txt .ur {
+        font-size: 10px;
+        color: var(--text3);
+        white-space: nowrap;
+      }
+
+      #sidebar.mini .user-txt {
+        display: none;
+      }
+
+      /* ══════════════════════════════════════
+   MAIN AREA
+══════════════════════════════════════ */
+      #main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        min-width: 0;
+      }
+
+      /* topbar */
+      #topbar {
+        height: 62px;
+        background: var(--bg2);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        padding: 0 22px;
+        gap: 14px;
+        flex-shrink: 0;
+        z-index: 20;
+      }
+
+      #collapse-btn {
+        background: none;
+        border: 1px solid var(--border);
+        color: var(--text2);
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        transition: all .15s;
+        flex-shrink: 0;
+      }
+
+      #collapse-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      #top-title {
+        flex: 1;
+        font-size: 15px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      #top-title .ti {
+        font-size: 16px;
+      }
+
+      #top-search {
+        position: relative;
+        display: none;
+      }
+
+      #top-search.show {
+        display: block;
+      }
+
+      #top-search input {
+        width: 250px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 7px 12px 7px 34px;
+        border-radius: 9px;
+        font-family: var(--font);
+        font-size: 13px;
+        outline: none;
+        transition: border-color .15s;
+      }
+
+      #top-search input:focus {
+        border-color: var(--accent);
+      }
+
+      #top-search input::placeholder {
+        color: var(--text3);
+      }
+
+      #top-search .si {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text3);
+        font-size: 13px;
+        pointer-events: none;
+      }
+
+      .tbtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-family: var(--font);
+        font-size: 12px;
+        font-weight: 600;
+        transition: all .15s;
+        border: none;
+        white-space: nowrap;
+      }
+
+      .tbtn-primary {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .tbtn-primary:hover {
+        background: var(--accent2);
+        transform: translateY(-1px);
+      }
+
+      .tbtn-ghost {
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: var(--text2);
+      }
+
+      .tbtn-ghost:hover {
+        border-color: var(--border2);
+        color: var(--text);
+      }
+
+      .tbtn-red {
+        background: rgba(239, 68, 68, .15);
+        border: 1px solid rgba(239, 68, 68, .3);
+        color: #f87171;
+      }
+
+      .tbtn-red:hover {
+        background: rgba(239, 68, 68, .25);
+      }
+
+      #top-add-btn {
+        display: none;
+      }
+
+      /* content */
+      #content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 22px;
+        background: var(--bg);
+      }
+
+      /* pages */
+      .pg {
+        display: none;
+      }
+
+      .pg.on {
+        display: block;
+        animation: fi .18s ease;
+      }
+
+      @keyframes fi {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ── KPI grid ── */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .kpi {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+        transition: border-color .15s;
+      }
+
+      .kpi:hover {
+        border-color: var(--border2);
+      }
+
+      .kpi-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+
+      .kpi-ico {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+      }
+
+      .kpi-ico.blue {
+        background: rgba(79, 142, 247, .15);
+        color: var(--accent);
+      }
+
+      .kpi-ico.green {
+        background: rgba(34, 197, 94, .15);
+        color: var(--green);
+      }
+
+      .kpi-ico.amber {
+        background: rgba(245, 158, 11, .15);
+        color: var(--amber);
+      }
+
+      .kpi-ico.purple {
+        background: rgba(167, 139, 250, .15);
+        color: var(--purple);
+      }
+
+      .kpi-trend {
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .up {
+        color: var(--green);
+      }
+
+      .dn {
+        color: var(--red);
+      }
+
+      .kpi-val {
+        font-size: 28px;
+        font-weight: 700;
+        color: #fff;
+        font-family: var(--mono);
+        letter-spacing: -1px;
+      }
+
+      .kpi-lbl {
+        font-size: 12px;
+        color: var(--text2);
+        margin-top: 3px;
+      }
+
+      /* ── quick actions ── */
+      .qa-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .qa {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        padding: 14px;
+        text-align: center;
+        cursor: pointer;
+        transition: all .15s;
+      }
+
+      .qa:hover {
+        border-color: var(--border2);
+        transform: translateY(-2px);
+      }
+
+      .qa-icon {
+        font-size: 22px;
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .qa-lbl {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text2);
+      }
+
+      /* ── two-col ── */
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      /* ── panel ── */
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      .panel-head {
+        padding: 13px 18px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        background: var(--bg2);
+      }
+
+      .panel-title {
+        font-size: 13px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .panel-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      .panel-body {
+        padding: 16px;
+      }
+
+      /* ── table ── */
+      .tbl-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        padding: 9px 13px;
+        text-align: right;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text3);
+        border-bottom: 1px solid var(--border);
+        background: var(--bg2);
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        white-space: nowrap;
+      }
+
+      td {
+        padding: 10px 13px;
+        border-bottom: 1px solid rgba(100, 130, 200, .05);
+        font-size: 13px;
+        vertical-align: middle;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      tr:hover td {
+        background: rgba(79, 142, 247, .03);
+      }
+
+      .prow {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .pthumb {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        border-radius: 9px;
+        background: var(--card2);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        overflow: hidden;
+      }
+
+      .pthumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .pname {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .pbrand {
+        font-size: 11px;
+        color: var(--text3);
+        font-family: var(--mono);
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 7px;
+        border-radius: 5px;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .3px;
+      }
+
+      .t-new {
+        background: rgba(79, 142, 247, .15);
+        color: #60a5fa;
+        border: 1px solid rgba(79, 142, 247, .25);
+      }
+
+      .t-hot {
+        background: rgba(239, 68, 68, .15);
+        color: #f87171;
+        border: 1px solid rgba(239, 68, 68, .25);
+      }
+
+      .t-sale {
+        background: rgba(245, 158, 11, .15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, .25);
+      }
+
+      .t-best {
+        background: rgba(34, 197, 94, .15);
+        color: #34d399;
+        border: 1px solid rgba(34, 197, 94, .25);
+      }
+
+      .t-vis {
+        background: rgba(34, 197, 94, .12);
+        color: #34d399;
+        border: 1px solid rgba(34, 197, 94, .2);
+      }
+
+      .t-hid {
+        background: rgba(239, 68, 68, .12);
+        color: #f87171;
+        border: 1px solid rgba(239, 68, 68, .2);
+      }
+
+      .price-n {
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--amber);
+      }
+
+      .price-o {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--text3);
+        text-decoration: line-through;
+      }
+
+      .sdot {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+      }
+
+      .sdot::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .sdot.ok::before {
+        background: var(--green);
+      }
+
+      .sdot.low::before {
+        background: var(--amber);
+      }
+
+      .sdot.out::before {
+        background: var(--red);
+      }
+
+      .acts {
+        display: flex;
+        gap: 4px;
+      }
+
+      .act {
+        width: 29px;
+        height: 29px;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: var(--card2);
+        color: var(--text2);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        transition: all .15s;
+      }
+
+      .act:hover.e {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: rgba(79, 142, 247, .1);
+      }
+
+      .act:hover.i {
+        border-color: var(--cyan);
+        color: var(--cyan);
+        background: rgba(34, 211, 238, .1);
+      }
+
+      .act:hover.d {
+        border-color: var(--red);
+        color: var(--red);
+        background: rgba(239, 68, 68, .1);
+      }
+
+      .tgl {
+        position: relative;
+        width: 38px;
+        height: 21px;
+        display: inline-block;
+      }
+
+      .tgl input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .tgl-sl {
+        position: absolute;
+        inset: 0;
+        background: var(--card2);
+        border: 1px solid var(--border);
+        border-radius: 100px;
+        cursor: pointer;
+        transition: .2s;
+      }
+
+      .tgl-sl::before {
+        content: '';
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        background: var(--text3);
+        border-radius: 50%;
+        top: 2px;
+        right: 2px;
+        transition: .2s;
+      }
+
+      .tgl input:checked~.tgl-sl {
+        background: rgba(34, 197, 94, .2);
+        border-color: rgba(34, 197, 94, .4);
+      }
+
+      .tgl input:checked~.tgl-sl::before {
+        background: var(--green);
+        transform: translateX(-17px);
+      }
+
+      /* cat filter buttons */
+      .cat-wrap {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+
+      .cbtn {
+        padding: 4px 11px;
+        border-radius: 7px;
+        cursor: pointer;
+        font-family: var(--font);
+        font-size: 11px;
+        font-weight: 600;
+        transition: all .15s;
+        border: 1px solid var(--border);
+        background: var(--card2);
+        color: var(--text2);
+      }
+
+      .cbtn.on {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+
+      .cbtn:hover:not(.on) {
+        border-color: var(--border2);
+        color: var(--text);
+      }
+
+      /* ── bars chart ── */
+      .bar-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .bar-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .bar-name {
+        width: 68px;
+        font-size: 11px;
+        font-family: var(--mono);
+        color: var(--text2);
+        text-align: left;
+        flex-shrink: 0;
+      }
+
+      .bar-bg {
+        flex: 1;
+        height: 6px;
+        background: var(--card2);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .bar-fill {
+        height: 100%;
+        background: var(--accent);
+        border-radius: 3px;
+        transition: width .4s;
+      }
+
+      .bar-num {
+        font-size: 11px;
+        font-family: var(--mono);
+        color: var(--text2);
+        min-width: 16px;
+        text-align: right;
+      }
+
+      /* ── settings ── */
+      .set-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .scard {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      .scard-head {
+        padding: 13px 18px;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg2);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .scard-head h4 {
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .scard-body {
+        padding: 4px 0;
+      }
+
+      .srow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 11px 18px;
+        border-bottom: 1px solid rgba(100, 130, 200, .04);
+        transition: background .12s;
+      }
+
+      .srow:last-child {
+        border-bottom: none;
+      }
+
+      .srow:hover {
+        background: rgba(79, 142, 247, .03);
+      }
+
+      .sl {
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .ss {
+        font-size: 11px;
+        color: var(--text3);
+        margin-top: 1px;
+      }
+
+      /* ══════════════════════════════════════
+   MODAL
+══════════════════════════════════════ */
+      #overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 900;
+        background: rgba(0, 0, 0, .72);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .22s;
+        backdrop-filter: blur(6px);
+      }
+
+      #overlay.on {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .modal {
+        background: var(--bg2);
+        border: 1px solid var(--border2);
+        border-radius: 18px;
+        width: 700px;
+        max-width: 95vw;
+        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        transform: scale(.94) translateY(6px);
+        transition: transform .22s;
+        overflow: hidden;
+      }
+
+      #overlay.on .modal {
+        transform: scale(1) translateY(0);
+      }
+
+      .modal-hd {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--card);
+        flex-shrink: 0;
+      }
+
+      .modal-hd h3 {
+        font-size: 14px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .modal-close {
+        background: var(--card2);
+        border: 1px solid var(--border);
+        color: var(--text2);
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all .15s;
+      }
+
+      .modal-close:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+
+      .modal-body {
+        overflow-y: auto;
+        padding: 20px;
+        flex: 1;
+      }
+
+      .modal-ft {
+        padding: 13px 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+        background: var(--card);
+        flex-shrink: 0;
+      }
+
+      /* form */
+      .fgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 11px;
+      }
+
+      .fg {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .fg.span2 {
+        grid-column: 1 / -1;
+      }
+
+      .fg label {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: .5px;
+      }
+
+      .fg input,
+      .fg select,
+      .fg textarea {
+        background: var(--card2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 8px 11px;
+        border-radius: 9px;
+        font-family: var(--font);
+        font-size: 13px;
+        outline: none;
+        transition: border-color .15s, box-shadow .15s;
+        width: 100%;
+      }
+
+      .fg input:focus,
+      .fg select:focus,
+      .fg textarea:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(79, 142, 247, .12);
+      }
+
+      .fg input::placeholder {
+        color: var(--text3);
+      }
+
+      .fg textarea {
+        resize: vertical;
+        min-height: 70px;
+        line-height: 1.6;
+      }
+
+      .fg select option {
+        background: var(--bg3);
+      }
+
+      .fsec {
+        grid-column: 1 / -1;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-bottom: 1px solid var(--border);
+        padding: 12px 0 7px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .fsec::before {
+        content: '';
+        width: 3px;
+        height: 13px;
+        background: var(--accent);
+        border-radius: 2px;
+      }
+
+      .tchk-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .tchk {
+        display: none;
+      }
+
+      .tchk-lbl {
+        padding: 4px 11px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text2);
+        cursor: pointer;
+        transition: all .15s;
+        text-transform: uppercase;
+      }
+
+      .tchk:checked+.tchk-lbl {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: rgba(79, 142, 247, .12);
+      }
+
+      /* image uploader */
+      .upload-zone {
+        border: 2px dashed var(--border);
+        border-radius: 12px;
+        padding: 24px;
+        text-align: center;
+        cursor: pointer;
+        transition: all .2s;
+        background: var(--card2);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .upload-zone:hover {
+        border-color: var(--accent);
+        background: rgba(79, 142, 247, .04);
+      }
+
+      .upload-zone input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+      }
+
+      .uz-icon {
+        font-size: 30px;
+        display: block;
+        margin-bottom: 7px;
+        opacity: .6;
+      }
+
+      .uz-lbl {
+        font-size: 13px;
+        color: var(--text2);
+        font-weight: 500;
+      }
+
+      .uz-sub {
+        font-size: 11px;
+        color: var(--text3);
+        margin-top: 4px;
+      }
+
+      .img-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .img-item {
+        position: relative;
+        width: 74px;
+        height: 74px;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 2px solid var(--border);
+        cursor: pointer;
+        transition: all .15s;
+        flex-shrink: 0;
+      }
+
+      .img-item:hover {
+        border-color: var(--accent);
+        transform: scale(1.04);
+      }
+
+      .img-item.main {
+        border-color: var(--amber);
+      }
+
+      .img-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .img-del {
+        position: absolute;
+        top: 3px;
+        right: 3px;
+        background: rgba(0, 0, 0, .8);
+        color: var(--red);
+        border: none;
+        border-radius: 4px;
+        width: 19px;
+        height: 19px;
+        font-size: 11px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity .15s;
+      }
+
+      .img-item:hover .img-del {
+        opacity: 1;
+      }
+
+      .img-main-badge {
+        position: absolute;
+        bottom: 3px;
+        left: 3px;
+        background: rgba(245, 158, 11, .9);
+        color: #000;
+        font-size: 9px;
+        font-weight: 800;
+        padding: 1px 5px;
+        border-radius: 4px;
+        pointer-events: none;
+      }
+
+      /* slider preview */
+      .slider-wrap {
+        margin-top: 14px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .slider-stage {
+        height: 210px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg3);
+        position: relative;
+      }
+
+      .slider-stage img {
+        max-width: 100%;
+        max-height: 210px;
+        object-fit: contain;
+        transition: opacity .2s;
+      }
+
+      .sl-arr {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, .55);
+        border: 1px solid var(--border);
+        color: var(--text);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all .15s;
+        z-index: 2;
+      }
+
+      .sl-arr:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+
+      .sl-arr.prv {
+        right: 9px;
+      }
+
+      .sl-arr.nxt {
+        left: 9px;
+      }
+
+      .sl-count {
+        position: absolute;
+        top: 9px;
+        left: 9px;
+        background: rgba(0, 0, 0, .6);
+        color: var(--text2);
+        font-size: 10px;
+        font-family: var(--mono);
+        padding: 2px 7px;
+        border-radius: 4px;
+      }
+
+      .sl-dots {
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+        padding: 9px;
+      }
+
+      .sl-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--card2);
+        border: none;
+        cursor: pointer;
+        transition: all .18s;
+      }
+
+      .sl-dot.on {
+        background: var(--accent);
+        width: 14px;
+        border-radius: 3px;
+      }
+
+      /* confirm overlay */
+      #confirm-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgba(0, 0, 0, .7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .2s;
+        backdrop-filter: blur(6px);
+      }
+
+      #confirm-overlay.on {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .confirm-box {
+        background: var(--card);
+        border: 1px solid var(--border2);
+        border-radius: 16px;
+        padding: 28px;
+        width: 340px;
+        max-width: 90vw;
+        text-align: center;
+      }
+
+      .confirm-icon {
+        font-size: 38px;
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      .confirm-title {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      .confirm-sub {
+        font-size: 13px;
+        color: var(--text2);
+        margin-bottom: 20px;
+        line-height: 1.6;
+      }
+
+      .confirm-btns {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+      }
+
+      /* toast */
+      #toast-stack {
+        position: fixed;
+        top: 14px;
+        right: 14px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        pointer-events: none;
+      }
+
+      .tst {
+        background: var(--card2);
+        border: 1px solid var(--border2);
+        color: var(--text);
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transform: translateX(130%);
+        transition: transform .28s;
+        pointer-events: all;
+        max-width: 300px;
+      }
+
+      .tst.in {
+        transform: translateX(0);
+      }
+
+      .tst.s {
+        border-color: rgba(34, 197, 94, .35);
+      }
+
+      .tst.e {
+        border-color: rgba(239, 68, 68, .35);
+      }
+
+      .tst.i {
+        border-color: rgba(79, 142, 247, .35);
+      }
+
+      /* form inside hero/banners pages */
+      .form-section {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      /* responsive */
+      @media (max-width: 1050px) {
+        .kpi-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .qa-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .set-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .two-col {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 700px) {
+        #sidebar {
+          width: 0;
+          min-width: 0;
+        }
+
+        #sidebar.open {
+          width: 230px;
+          min-width: 230px;
+          position: fixed;
+          height: 100vh;
+          z-index: 99;
+        }
+
+        .fgrid {
+          grid-template-columns: 1fr;
+        }
+
+        .kpi-grid,
+        .qa-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- Toast stack -->
+    <div id="toast-stack"></div>
+
+    <!-- Confirm overlay -->
+    <div id="confirm-overlay">
+      <div class="confirm-box">
+        <span class="confirm-icon" id="ci">🗑️</span>
+        <div class="confirm-title" id="ct">تأكيد الحذف</div>
+        <div class="confirm-sub" id="cs">لا يمكن التراجع عن هذا الإجراء.</div>
+        <div class="confirm-btns">
+          <button class="tbtn tbtn-ghost" id="cc-no">إلغاء</button>
+          <button class="tbtn tbtn-red" id="cc-yes">حذف</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main modal -->
+    <div id="overlay">
+      <div class="modal">
+        <div class="modal-hd">
+          <h3><span id="modal-icon">📦</span><span id="modal-title">Modal</span></h3>
+          <button class="modal-close" id="modal-close-btn">✕</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-ft" id="modal-ft"></div>
+      </div>
+    </div>
+
+    <!-- ══════ SIDEBAR ══════ -->
+    <aside id="sidebar">
+      <div class="sb-logo">
+        <div class="sb-logo-icon">💻</div>
+        <div class="sb-logo-text">
+          <div class="name">LaptopEG</div>
+          <div class="sub">ADMIN PANEL</div>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-section">OVERVIEW</div>
+        <button class="nb on" data-pg="dashboard"><span class="ic">📊</span><span class="lbl">الإحصائيات</span></button>
+        <button class="nb" data-pg="products"><span class="ic">💻</span><span class="lbl">المنتجات</span></button>
+        <button class="nb" data-pg="orders"><span class="ic">📦</span><span class="lbl">الطلبات</span><span
+            class="badge">3</span></button>
+        <div class="sb-divider"></div>
+        <div class="nav-section">SITE</div>
+        <button class="nb" data-pg="hero"><span class="ic">🏠</span><span class="lbl">الرئيسية</span></button>
+        <button class="nb" data-pg="banners"><span class="ic">🎁</span><span class="lbl">البانرات</span></button>
+        <button class="nb" data-pg="settings"><span class="ic">⚙️</span><span class="lbl">الإعدادات</span></button>
+      </nav>
+
+      <div class="sb-bottom">
+        <div class="lang-row">
+          <button class="lp" onclick="setLang('ar',this)">عربي</button>
+          <button class="lp on" onclick="setLang('en',this)">EN</button>
+        </div>
+        <div class="user-row">
+          <div class="user-av">A</div>
+          <div class="user-txt">
+            <div class="un">Admin</div>
+            <div class="ur">Super Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ══════ MAIN ══════ -->
+    <div id="main">
+      <div id="topbar">
+        <button id="collapse-btn" title="Toggle sidebar">☰</button>
+        <div id="top-title"><span class="ti">📊</span><span id="top-title-text">الإحصائيات</span></div>
+        <div id="top-search">
+          <span class="si">🔍</span>
+          <input type="text" id="search-input" placeholder="بحث في المنتجات...">
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;margin-right:auto">
+          <button class="tbtn tbtn-primary" id="top-add-btn">＋ <span id="add-btn-lbl">إضافة منتج</span></button>
+          <button class="tbtn tbtn-ghost" id="preview-btn">👁 <span id="preview-lbl">معاينة</span></button>
+        </div>
+      </div>
+
+      <div id="content">
+
+        <!-- ══ DASHBOARD ══ -->
+        <div class="pg on" id="pg-dashboard">
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-top">
+                <div class="kpi-ico blue">💻</div><span class="kpi-trend up">↑ +2</span>
+              </div>
+              <div class="kpi-val" id="kv-total">16</div>
+              <div class="kpi-lbl" id="kl-total">إجمالي المنتجات</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-top">
+                <div class="kpi-ico green">📦</div><span class="kpi-trend up">3 جديد</span>
+              </div>
+              <div class="kpi-val">3</div>
+              <div class="kpi-lbl" id="kl-orders">الطلبات</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-top">
+                <div class="kpi-ico amber">💰</div><span class="kpi-trend" style="color:var(--text3)">EGP</span>
+              </div>
+              <div class="kpi-val" id="kv-avg">—</div>
+              <div class="kpi-lbl" id="kl-avg">متوسط السعر</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-top">
+                <div class="kpi-ico purple">👁</div><span class="kpi-trend dn" id="kv-hidden">2 مخفي</span>
+              </div>
+              <div class="kpi-val" id="kv-vis">—</div>
+              <div class="kpi-lbl" id="kl-vis">المنتجات المرئية</div>
+            </div>
+          </div>
+
+          <div class="qa-grid">
+            <div class="qa" id="qa-add"><span class="qa-icon">➕</span>
+              <div class="qa-lbl">إضافة منتج</div>
+            </div>
+            <div class="qa" id="qa-view"><span class="qa-icon">📋</span>
+              <div class="qa-lbl">عرض المنتجات</div>
+            </div>
+            <div class="qa" id="qa-ban"><span class="qa-icon">🎁</span>
+              <div class="qa-lbl">تعديل البانرات</div>
+            </div>
+            <div class="qa" id="qa-set"><span class="qa-icon">⚙️</span>
+              <div class="qa-lbl">الإعدادات</div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="panel">
+              <div class="panel-head">
+                <div class="panel-title"><span class="panel-dot"></span><span id="lbl-recent">آخر المنتجات</span></div>
+                <button class="tbtn tbtn-ghost" style="font-size:11px;padding:5px 10px" id="btn-view-all">عرض الكل
+                  ←</button>
+              </div>
+              <div id="dash-recent"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <div class="panel-title"><span class="panel-dot"></span><span id="lbl-by-cat">حسب الفئة</span></div>
+              </div>
+              <div class="panel-body" id="dash-cats"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ PRODUCTS ══ -->
+        <div class="pg" id="pg-products">
+          <div class="panel">
+            <div class="panel-head">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                <div class="panel-title"><span class="panel-dot"></span><span id="lbl-all-prods">جميع المنتجات</span>
+                </div>
+                <div class="cat-wrap" id="cat-btns"></div>
+              </div>
+              <button class="tbtn tbtn-primary" id="add-prod-btn">＋ <span id="add-prod-lbl">إضافة منتج</span></button>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th id="th-p">المنتج</th>
+                    <th id="th-pr">السعر</th>
+                    <th id="th-op">القديم</th>
+                    <th id="th-c">الفئة</th>
+                    <th id="th-t">تاجات</th>
+                    <th id="th-s">مخزون</th>
+                    <th id="th-v">ظاهر</th>
+                    <th id="th-a">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="prods-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ ORDERS ══ -->
+        <div class="pg" id="pg-orders">
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title"><span class="panel-dot"></span>الطلبات</div>
+            </div>
+            <div class="panel-body" style="text-align:center;padding:60px 20px;color:var(--text3)">
+              <div style="font-size:48px;margin-bottom:12px;opacity:.5">📦</div>
+              <div style="font-size:14px;font-weight:500;color:var(--text2);margin-bottom:4px" id="lbl-no-orders">لا
+                توجد طلبات بعد</div>
+              <div style="font-size:12px" id="lbl-orders-sub">الطلبات تأتي عبر واتساب من الموقع</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ HERO ══ -->
+        <div class="pg" id="pg-hero">
+          <div class="two-col">
+            <div class="panel">
+              <div class="panel-head">
+                <div class="panel-title"><span class="panel-dot"></span><span id="lbl-hero-pg">نصوص الرئيسية</span>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="form-section">
+                  <div class="fg"><label id="lbl-hbadge">نص البادج</label><input type="text" id="h-badge"
+                      value="🔥 أفضل أسعار في مصر 2025"></div>
+                  <div class="fg"><label id="lbl-hh1">العنوان الرئيسي</label><input type="text" id="h-h1"
+                      value="اشتري لابتوبك بأسعار لا تتكرر"></div>
+                  <div class="fg"><label id="lbl-hdesc">الوصف</label><textarea
+                      id="h-desc">أكبر مجموعة من اللابتوبات الأصلية بأفضل الأسعار — ضمان رسمي، توصيل سريع، ودعم فني على مدار الساعة</textarea>
+                  </div>
+                  <div class="fg"><label id="lbl-hwa">رقم واتساب</label><input type="text" id="h-wa"
+                      value="201000000000"></div>
+                  <button class="tbtn tbtn-primary" style="align-self:flex-start" id="save-hero-btn">💾 حفظ</button>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <div class="panel-title"><span class="panel-dot"></span><span id="lbl-hero-stats">إحصائيات الهيرو</span>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                  <div class="fg"><label>رقم 1</label><input type="text" id="s1v" value="500+"></div>
+                  <div class="fg"><label>تسمية 1</label><input type="text" id="s1l" value="منتج متاح"></div>
+                  <div class="fg"><label>رقم 2</label><input type="text" id="s2v" value="15K+"></div>
+                  <div class="fg"><label>تسمية 2</label><input type="text" id="s2l" value="عميل سعيد"></div>
+                  <div class="fg"><label>رقم 3</label><input type="text" id="s3v" value="4.9★"></div>
+                  <div class="fg"><label>تسمية 3</label><input type="text" id="s3l" value="تقييم متوسط"></div>
+                  <div class="fg"><label>رقم 4</label><input type="text" id="s4v" value="24/7"></div>
+                  <div class="fg"><label>تسمية 4</label><input type="text" id="s4l" value="دعم فني"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ BANNERS ══ -->
+        <div class="pg" id="pg-banners">
+          <div class="panel" style="max-width:640px">
+            <div class="panel-head">
+              <div class="panel-title"><span class="panel-dot"></span><span id="lbl-ban-pg">بانر العرض</span></div>
+              <button class="tbtn tbtn-primary" id="save-ban-btn">💾 حفظ</button>
+            </div>
+            <div class="panel-body">
+              <div class="form-section">
+                <div class="fg"><label id="lbl-ban-txt">نص البانر</label><input type="text" id="ban-txt"
+                    value="🎁 خصم 10% على أول طلب — استخدم الكود"></div>
+                <div class="fg"><label id="lbl-ban-code">كود الخصم</label><input type="text" id="ban-code"
+                    value="LAPTOP10"
+                    style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--amber);letter-spacing:2px">
+                </div>
+                <div class="fg"><label id="lbl-ban-exp">تاريخ الانتهاء</label><input type="text" id="ban-exp"
+                    value="صالح حتى نهاية الشهر"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ SETTINGS ══ -->
+        <div class="pg" id="pg-settings">
+          <div style="display:flex;justify-content:flex-end;margin-bottom:14px">
+            <button class="tbtn tbtn-primary" id="save-set-btn">💾 <span id="lbl-save-set">حفظ الإعدادات</span></button>
+          </div>
+          <div class="set-grid">
+            <div class="scard">
+              <div class="scard-head"><span>🌐</span>
+                <h4 id="lbl-site-info">معلومات الموقع</h4>
+              </div>
+              <div class="scard-body" style="padding:14px 18px;display:flex;flex-direction:column;gap:10px">
+                <div class="fg"><label id="lbl-sname">اسم الموقع</label><input type="text" value="LaptopEG"></div>
+                <div class="fg"><label id="lbl-stag">الشعار</label><input type="text"
+                    value="أفضل أسعار اللابتوبات في مصر"></div>
+                <div class="fg"><label id="lbl-smail">البريد</label><input type="text" value="info@laptopeg.com"></div>
+                <div class="fg"><label id="lbl-saddr">العنوان</label><input type="text" value="القاهرة، مصر"></div>
+              </div>
+            </div>
+            <div class="scard">
+              <div class="scard-head"><span>⚙️</span>
+                <h4 id="lbl-features">الميزات</h4>
+              </div>
+              <div class="scard-body">
+                <div class="srow">
+                  <div>
+                    <div class="sl" id="lbl-f1">شحن مجاني</div>
+                    <div class="ss" id="lbl-f1s">إظهار بادج الشحن</div>
+                  </div><label class="tgl"><input type="checkbox" checked><span class="tgl-sl"></span></label>
+                </div>
+                <div class="srow">
+                  <div>
+                    <div class="sl" id="lbl-f2">إظهار الضريبة 14%</div>
+                  </div><label class="tgl"><input type="checkbox" checked><span class="tgl-sl"></span></label>
+                </div>
+                <div class="srow">
+                  <div>
+                    <div class="sl" id="lbl-f3">صفحة المقارنة</div>
+                  </div><label class="tgl"><input type="checkbox" checked><span class="tgl-sl"></span></label>
+                </div>
+                <div class="srow">
+                  <div>
+                    <div class="sl" id="lbl-f4">إظهار التقييمات</div>
+                  </div><label class="tgl"><input type="checkbox" checked><span class="tgl-sl"></span></label>
+                </div>
+                <div class="srow">
+                  <div>
+                    <div class="sl" id="lbl-f5">وضع مظلم فقط</div>
+                  </div><label class="tgl"><input type="checkbox" checked><span class="tgl-sl"></span></label>
+                </div>
+              </div>
+            </div>
+            <div class="scard">
+              <div class="scard-head"><span>💳</span>
+                <h4 id="lbl-payment">طرق الدفع</h4>
+              </div>
+              <div class="scard-body">
+                <div class="srow">
+                  <div class="sl">Visa / Mastercard</div><label class="tgl"><input type="checkbox" checked><span
+                      class="tgl-sl"></span></label>
+                </div>
+                <div class="srow">
+                  <div class="sl">فوري</div><label class="tgl"><input type="checkbox" checked><span
+                      class="tgl-sl"></span></label>
+                </div>
+                <div class="srow">
+                  <div class="sl">Vodafone Cash</div><label class="tgl"><input type="checkbox" checked><span
+                      class="tgl-sl"></span></label>
+                </div>
+                <div class="srow">
+                  <div class="sl">InstaPay</div><label class="tgl"><input type="checkbox" checked><span
+                      class="tgl-sl"></span></label>
+                </div>
+                <div class="srow">
+                  <div class="sl" id="lbl-cash">كاش عند الاستلام</div><label class="tgl"><input type="checkbox"
+                      checked><span class="tgl-sl"></span></label>
+                </div>
+              </div>
+            </div>
+            <div class="scard">
+              <div class="scard-head"><span>🕐</span>
+                <h4 id="lbl-wh">ساعات العمل</h4>
+              </div>
+              <div class="scard-body" style="padding:14px 18px;display:flex;flex-direction:column;gap:10px">
+                <div class="fg"><label id="lbl-wkdays">السبت — الخميس</label><input type="text"
+                    value="10:00 ص — 10:00 م"></div>
+                <div class="fg"><label id="lbl-wkfri">الجمعة</label><input type="text" value="2:00 م — 10:00 م"></div>
+                <div class="fg"><label id="lbl-wkwa">واتساب</label><input type="text" value="24/7 🟢" readonly
+                    style="color:var(--green);font-family:var(--mono)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <script>
+      // ══════════════════════════════════════
+      //  DATA
+      // ══════════════════════════════════════
+      var L = 'ar';
+      var catF = 'all';
+      var editId = null;
+      var nid = 16;
+      var confirmCB = null;
+      var slIdx = {};
+
+      var prods = [
+        { id: 0, brand: 'Apple', name: 'MacBook Air 13" M3', e: '💻', price: 49999, op: 55000, ram: '8GB', storage: '256GB SSD', screen: '13.6"', cpu: 'Apple M3', gpu: '10-core GPU', weight: '1.24kg', bat: '18hrs', cat: 'apple', tags: ['new', 'best'], rating: 4.9, rev: 342, stock: 'ok', imgs: [], vis: true },
+        { id: 1, brand: 'Apple', name: 'MacBook Air 15" M3', e: '💻', price: 64999, op: 70000, ram: '8GB', storage: '512GB SSD', screen: '15.3"', cpu: 'Apple M3', gpu: '10-core GPU', weight: '1.51kg', bat: '18hrs', cat: 'apple', tags: ['new'], rating: 4.8, rev: 210, stock: 'ok', imgs: [], vis: true },
+        { id: 2, brand: 'Apple', name: 'MacBook Pro 14" M4', e: '💻', price: 89999, op: null, ram: '24GB', storage: '512GB SSD', screen: '14.2"', cpu: 'Apple M4 Pro', gpu: '20-core GPU', weight: '1.61kg', bat: '24hrs', cat: 'apple', tags: ['hot'], rating: 5.0, rev: 89, stock: 'low', imgs: [], vis: true },
+        { id: 3, brand: 'Dell', name: 'Dell XPS 15 (2024)', e: '💻', price: 55000, op: 62000, ram: '16GB', storage: '512GB SSD', screen: '15.6" OLED', cpu: 'Intel i7-13700H', gpu: 'RTX 4060', weight: '1.86kg', bat: '13hrs', cat: 'dell', tags: ['sale'], rating: 4.7, rev: 186, stock: 'ok', imgs: [], vis: true },
+        { id: 4, brand: 'Dell', name: 'Dell Inspiron 15', e: '💻', price: 18500, op: 21000, ram: '8GB', storage: '256GB SSD', screen: '15.6" FHD', cpu: 'Intel i5-1235U', gpu: 'Intel Iris Xe', weight: '1.8kg', bat: '8hrs', cat: 'dell', tags: ['sale'], rating: 4.3, rev: 412, stock: 'ok', imgs: [], vis: true },
+        { id: 5, brand: 'HP', name: 'HP Spectre x360 14', e: '💻', price: 47000, op: 52000, ram: '16GB', storage: '512GB SSD', screen: '14" OLED Touch', cpu: 'Intel Ultra 7', gpu: 'Intel Arc', weight: '1.56kg', bat: '17hrs', cat: 'hp', tags: ['new'], rating: 4.6, rev: 156, stock: 'ok', imgs: [], vis: true },
+        { id: 6, brand: 'HP', name: 'HP Victus 15 Gaming', e: '🎮', price: 28999, op: 34000, ram: '16GB', storage: '512GB SSD', screen: '15.6" 144Hz', cpu: 'AMD Ryzen 5 7535HS', gpu: 'RTX 4060', weight: '2.29kg', bat: '6hrs', cat: 'gaming', tags: ['hot', 'sale'], rating: 4.5, rev: 298, stock: 'ok', imgs: [], vis: true },
+        { id: 7, brand: 'Lenovo', name: 'ThinkPad X1 Carbon', e: '💼', price: 56000, op: 63000, ram: '16GB', storage: '512GB SSD', screen: '14" IPS', cpu: 'Intel i7-1365U', gpu: 'Intel Iris Xe', weight: '1.12kg', bat: '15hrs', cat: 'business', tags: ['best'], rating: 4.8, rev: 234, stock: 'ok', imgs: [], vis: true },
+        { id: 8, brand: 'Lenovo', name: 'IdeaPad Gaming 3', e: '🎮', price: 22999, op: 27000, ram: '8GB', storage: '512GB SSD', screen: '15.6" 120Hz', cpu: 'AMD Ryzen 5 6600H', gpu: 'RTX 3050', weight: '2.2kg', bat: '7hrs', cat: 'gaming', tags: ['sale'], rating: 4.2, rev: 567, stock: 'ok', imgs: [], vis: true },
+        { id: 9, brand: 'ASUS', name: 'ROG Strix G16 (2024)', e: '🎮', price: 62000, op: 68000, ram: '16GB', storage: '1TB SSD', screen: '16" 240Hz QHD', cpu: 'Intel i9-14900HX', gpu: 'RTX 4070', weight: '2.5kg', bat: '4hrs', cat: 'gaming', tags: ['hot'], rating: 4.9, rev: 178, stock: 'low', imgs: [], vis: true },
+        { id: 10, brand: 'ASUS', name: 'ZenBook 14 OLED', e: '💻', price: 32000, op: 38000, ram: '16GB', storage: '512GB SSD', screen: '14" OLED 2.8K', cpu: 'Intel Ultra 5', gpu: 'Intel Arc', weight: '1.2kg', bat: '10hrs', cat: 'asus', tags: ['new', 'sale'], rating: 4.7, rev: 143, stock: 'ok', imgs: [], vis: true },
+        { id: 11, brand: 'MSI', name: 'MSI Titan GT77 HX', e: '🎮', price: 95000, op: null, ram: '32GB', storage: '2TB SSD', screen: '17.3" 4K 144Hz', cpu: 'Intel i9-13980HX', gpu: 'RTX 4090', weight: '3.3kg', bat: '3hrs', cat: 'gaming', tags: ['hot'], rating: 4.8, rev: 67, stock: 'low', imgs: [], vis: true },
+        { id: 12, brand: 'Lenovo', name: 'Legion Pro 5i Gen 9', e: '🎮', price: 48000, op: 54000, ram: '16GB', storage: '1TB SSD', screen: '16" 165Hz', cpu: 'Intel i7-14700HX', gpu: 'RTX 4060', weight: '2.4kg', bat: '5hrs', cat: 'gaming', tags: ['new'], rating: 4.6, rev: 89, stock: 'ok', imgs: [], vis: true },
+        { id: 13, brand: 'HP', name: 'HP EliteBook 840 G10', e: '💼', price: 38000, op: 43000, ram: '16GB', storage: '512GB SSD', screen: '14" IPS', cpu: 'Intel i7-1355U', gpu: 'Intel Iris Xe', weight: '1.35kg', bat: '12hrs', cat: 'business', tags: ['best'], rating: 4.7, rev: 201, stock: 'ok', imgs: [], vis: true },
+        { id: 14, brand: 'Dell', name: 'Dell Alienware m16', e: '🎮', price: 78000, op: 85000, ram: '32GB', storage: '1TB SSD', screen: '16" 165Hz QHD', cpu: 'Intel i9-13900HX', gpu: 'RTX 4080', weight: '3.04kg', bat: '4hrs', cat: 'gaming', tags: ['hot'], rating: 4.9, rev: 112, stock: 'low', imgs: [], vis: true },
+        { id: 15, brand: 'ASUS', name: 'ASUS VivoBook 15', e: '💻', price: 15999, op: 19000, ram: '8GB', storage: '512GB SSD', screen: '15.6" FHD', cpu: 'AMD Ryzen 5 7520U', gpu: 'AMD Radeon', weight: '1.7kg', bat: '9hrs', cat: 'asus', tags: ['sale'], rating: 4.1, rev: 678, stock: 'ok', imgs: [], vis: true }
+      ];
+
+      // ══════════════════════════════════════
+      //  TRANSLATIONS
+      // ══════════════════════════════════════
+      var T_AR = {
+        'الإحصائيات': 'الإحصائيات', 'المنتجات': 'المنتجات', 'الطلبات': 'الطلبات',
+        'الرئيسية': 'الرئيسية', 'البانرات': 'البانرات', 'الإعدادات': 'الإعدادات',
+        'إضافة منتج': 'إضافة منتج', 'معاينة': 'معاينة',
+        'إجمالي المنتجات': 'إجمالي المنتجات', 'الطلبات': 'الطلبات', 'متوسط السعر': 'متوسط السعر',
+        'المنتجات المرئية': 'المنتجات المرئية',
+        'Available': 'متاح', 'Low Stock': 'كميات محدودة', 'Out of Stock': 'غير متاح',
+        'Product': 'المنتج', 'Price': 'السعر', 'Old Price': 'السعر القديم', 'Category': 'الفئة',
+        'Tags': 'تاجات', 'Stock': 'مخزون', 'Visible': 'ظاهر', 'Actions': 'إجراءات',
+        'Add New Product': 'إضافة منتج جديد', 'Edit Product': 'تعديل المنتج',
+        'Product Name': 'اسم المنتج', 'Brand': 'الماركة', 'Price (EGP)': 'السعر (جنيه)',
+        'Old Price (opt)': 'السعر القديم (اختياري)', 'CPU': 'المعالج', 'RAM': 'الرام',
+        'Storage': 'التخزين', 'Screen': 'الشاشة', 'GPU': 'كرت الشاشة', 'Weight': 'الوزن',
+        'Battery': 'البطارية', 'Rating': 'التقييم', 'Stock Status': 'المخزون', 'Emoji': 'الإيموجي',
+        'PRODUCT INFO': 'معلومات المنتج', 'SPECS': 'المواصفات', 'TAGS & STATUS': 'تاجات وحالة',
+        'Add': 'إضافة', 'Save Changes': 'حفظ التعديلات', 'Cancel': 'إلغاء', 'Close': 'إغلاق',
+        'Product Images': 'صور المنتج',
+        'Click to upload or drag here': 'اضغط لرفع صور أو اسحبها هنا',
+        'PNG, JPG, WEBP — Multiple files': 'PNG, JPG, WEBP — أكثر من صورة',
+        'Slider Preview': 'معاينة السلايدر', 'No images — upload above': 'لا توجد صور',
+        'Click thumbnail to set as main': 'اضغط لتعيين كصورة رئيسية', 'MAIN': 'رئيسية',
+        'Delete this product?': 'حذف هذا المنتج؟', 'Cannot be undone.': 'لا يمكن التراجع.',
+        'Delete': 'حذف',
+        '✅ Product added': '✅ تم إضافة المنتج', '✅ Changes saved': '✅ تم حفظ التعديلات',
+        '✅ Saved': '✅ تم الحفظ', '🗑 Deleted': '🗑 تم الحذف',
+        '✅ Main image set': '✅ تم تعيين الصورة الرئيسية',
+        '✅ Images uploaded': '✅ تم رفع الصور',
+        '⚠️ Name & price required': '⚠️ الاسم والسعر مطلوبان',
+        'Product visible now': '✅ المنتج مرئي الآن', 'Product hidden': '👁 تم إخفاء المنتج',
+        'All': 'الكل', 'Search products...': 'ابحث عن لابتوب...',
+        'آخر المنتجات': 'آخر المنتجات', 'حسب الفئة': 'حسب الفئة',
+        'جميع المنتجات': 'جميع المنتجات', 'عرض الكل ←': 'عرض الكل ←',
+        'لا توجد طلبات بعد': 'لا توجد طلبات بعد',
+        'الطلبات تأتي عبر واتساب من الموقع': 'الطلبات تأتي عبر واتساب من الموقع'
+      };
+
+      var T_EN = {
+        'الإحصائيات': 'Dashboard', 'المنتجات': 'Products', 'الطلبات': 'Orders',
+        'الرئيسية': 'Homepage', 'البانرات': 'Banners', 'الإعدادات': 'Settings',
+        'إضافة منتج': 'Add Product', 'معاينة': 'Preview',
+        'إجمالي المنتجات': 'Total Products', 'متوسط السعر': 'Avg. Price',
+        'المنتجات المرئية': 'Visible Products',
+        'Available': 'Available', 'Low Stock': 'Low Stock', 'Out of Stock': 'Out of Stock',
+        'Product': 'Product', 'Price': 'Price', 'Old Price': 'Old Price', 'Category': 'Category',
+        'Tags': 'Tags', 'Stock': 'Stock', 'Visible': 'Visible', 'Actions': 'Actions',
+        'Add New Product': 'Add New Product', 'Edit Product': 'Edit Product',
+        'Product Name': 'Product Name', 'Brand': 'Brand', 'Price (EGP)': 'Price (EGP)',
+        'Old Price (opt)': 'Old Price (opt)', 'CPU': 'CPU', 'RAM': 'RAM',
+        'Storage': 'Storage', 'Screen': 'Screen', 'GPU': 'GPU', 'Weight': 'Weight',
+        'Battery': 'Battery', 'Rating': 'Rating', 'Stock Status': 'Stock Status', 'Emoji': 'Emoji',
+        'PRODUCT INFO': 'PRODUCT INFO', 'SPECS': 'SPECS', 'TAGS & STATUS': 'TAGS & STATUS',
+        'Add': 'Add', 'Save Changes': 'Save Changes', 'Cancel': 'Cancel', 'Close': 'Close',
+        'Product Images': 'Product Images',
+        'Click to upload or drag here': 'Click to upload or drag here',
+        'PNG, JPG, WEBP — Multiple files': 'PNG, JPG, WEBP — Multiple files',
+        'Slider Preview': 'Slider Preview', 'No images — upload above': 'No images — upload above',
+        'Click thumbnail to set as main': 'Click thumbnail to set as main', 'MAIN': 'MAIN',
+        'Delete this product?': 'Delete this product?', 'Cannot be undone.': 'Cannot be undone.',
+        'Delete': 'Delete',
+        '✅ Product added': '✅ Product added', '✅ Changes saved': '✅ Changes saved',
+        '✅ Saved': '✅ Saved', '🗑 Deleted': '🗑 Deleted',
+        '✅ Main image set': '✅ Main image set',
+        '✅ Images uploaded': '✅ Images uploaded',
+        '⚠️ Name & price required': '⚠️ Name & price required',
+        'Product visible now': '✅ Product is visible', 'Product hidden': '👁 Product hidden',
+        'All': 'All', 'Search products...': 'Search products...',
+        'آخر المنتجات': 'Recent Products', 'حسب الفئة': 'By Category',
+        'جميع المنتجات': 'All Products', 'عرض الكل ←': 'View all →',
+        'لا توجد طلبات بعد': 'No orders yet',
+        'الطلبات تأتي عبر واتساب من الموقع': 'Orders arrive via WhatsApp from your site'
+      };
+
+      function tr(k) {
+        var map = L === 'en' ? T_EN : T_AR;
+        return map[k] !== undefined ? map[k] : k;
+      }
+
+      // ══════════════════════════════════════
+      //  LANG
+      // ══════════════════════════════════════
+      function setLang(lang, btn) {
+        L = lang;
+        document.querySelectorAll('.lp').forEach(function (b) { b.classList.remove('on'); });
+        btn.classList.add('on');
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        renderDash();
+        if (document.getElementById('pg-products').classList.contains('on')) {
+          renderCatBtns();
+          renderTable();
+        }
+      }
+
+      // ══════════════════════════════════════
+      //  SIDEBAR COLLAPSE
+      // ══════════════════════════════════════
+      document.getElementById('collapse-btn').addEventListener('click', function () {
+        document.getElementById('sidebar').classList.toggle('mini');
+      });
+
+      // ══════════════════════════════════════
+      //  NAVIGATION
+      // ══════════════════════════════════════
+      var pgIcons = { dashboard: '📊', products: '💻', orders: '📦', hero: '🏠', banners: '🎁', settings: '⚙️' };
+      var pgTitles = { dashboard: 'الإحصائيات', products: 'المنتجات', orders: 'الطلبات', hero: 'الرئيسية', banners: 'البانرات', settings: 'الإعدادات' };
+
+      function goto(pg) {
+        document.querySelectorAll('.pg').forEach(function (p) { p.classList.remove('on'); });
+        document.getElementById('pg-' + pg).classList.add('on');
+        document.querySelectorAll('.nb').forEach(function (b) { b.classList.remove('on'); });
+        var nb = document.querySelector('.nb[data-pg="' + pg + '"]');
+        if (nb) nb.classList.add('on');
+        document.querySelector('.ti').textContent = pgIcons[pg] || '';
+        document.getElementById('top-title-text').textContent = tr(pgTitles[pg] || pg);
+        var addBtn = document.getElementById('top-add-btn');
+        var srch = document.getElementById('top-search');
+        addBtn.style.display = pg === 'products' ? 'inline-flex' : 'none';
+        srch.classList.toggle('show', pg === 'products');
+        if (pg === 'products') { renderCatBtns(); renderTable(); }
+        if (pg === 'dashboard') renderDash();
+      }
+
+      // wire nav buttons
+      document.querySelectorAll('.nb').forEach(function (btn) {
+        btn.addEventListener('click', function () { goto(this.dataset.pg); });
+      });
+
+      // ══════════════════════════════════════
+      //  DASHBOARD
+      // ══════════════════════════════════════
+      function renderDash() {
+        document.getElementById('kv-total').textContent = prods.length;
+        var avg = Math.round(prods.reduce(function (s, p) { return s + p.price; }, 0) / prods.length);
+        document.getElementById('kv-avg').textContent = avg.toLocaleString();
+        var vis = prods.filter(function (p) { return p.vis; }).length;
+        document.getElementById('kv-vis').textContent = vis;
+        var hid = prods.length - vis;
+        document.getElementById('kv-hidden').textContent = hid + (L === 'ar' ? ' مخفي' : ' hidden');
+
+        // recent table
+        var rec = prods.slice(-6).reverse();
+        var tbl = '<table><thead><tr><th>' + tr('Product') + '</th><th>' + tr('Price') + '</th><th>' + tr('Visible') + '</th></tr></thead><tbody>';
+        rec.forEach(function (p) {
+          tbl += '<tr><td><div class="prow">' + thumbHTML(p) + '<div><div class="pname">' + p.name + '</div><div class="pbrand">' + p.brand + '</div></div></div></td>';
+          tbl += '<td><div class="price-n">' + p.price.toLocaleString() + '</div></td>';
+          tbl += '<td><span class="tag ' + (p.vis ? 't-vis' : 't-hid') + '">' + (p.vis ? (L === 'ar' ? 'مرئي' : 'Visible') : (L === 'ar' ? 'مخفي' : 'Hidden')) + '</span></td></tr>';
+        });
+        tbl += '</tbody></table>';
+        document.getElementById('dash-recent').innerHTML = tbl;
+
+        // category bars
+        var cats = {};
+        prods.forEach(function (p) { cats[p.cat] = (cats[p.cat] || 0) + 1; });
+        var max = Math.max.apply(null, Object.values(cats));
+        var entries = Object.entries(cats).sort(function (a, b) { return b[1] - a[1]; });
+        var html = '<div class="bar-list">';
+        entries.forEach(function (kv) {
+          var pct = Math.round(kv[1] / max * 100);
+          html += '<div class="bar-row"><div class="bar-name">' + kv[0] + '</div><div class="bar-bg"><div class="bar-fill" style="width:' + pct + '%"></div></div><div class="bar-num">' + kv[1] + '</div></div>';
+        });
+        html += '</div>';
+        document.getElementById('dash-cats').innerHTML = html;
+      }
+
+      // ══════════════════════════════════════
+      //  PRODUCTS TABLE
+      // ══════════════════════════════════════
+      function thumbHTML(p) {
+        if (p.imgs && p.imgs.length) return '<div class="pthumb"><img src="' + p.imgs[0] + '"></div>';
+        return '<div class="pthumb">' + p.e + '</div>';
+      }
+
+      function stockHTML(s) {
+        var labels = { ok: tr('Available'), low: tr('Low Stock'), out: tr('Out of Stock') };
+        return '<span class="sdot ' + s + '">' + (labels[s] || s) + '</span>';
+      }
+
+      function renderCatBtns() {
+        var cats = ['all', 'apple', 'dell', 'hp', 'lenovo', 'asus', 'gaming', 'business'];
+        var html = '';
+        cats.forEach(function (c) {
+          var lbl = c === 'all' ? tr('All') : c;
+          html += '<button class="cbtn' + (catF === c ? ' on' : '') + '" data-cat="' + c + '">' + lbl + '</button>';
+        });
+        document.getElementById('cat-btns').innerHTML = html;
+        document.querySelectorAll('#cat-btns .cbtn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            catF = this.dataset.cat;
+            document.querySelectorAll('#cat-btns .cbtn').forEach(function (b) { b.classList.remove('on'); });
+            this.classList.add('on');
+            renderTable();
+          });
+        });
+      }
+
+      function renderTable() {
+        var q = (document.getElementById('search-input').value || '').toLowerCase();
+        var list = prods.filter(function (p) {
+          var mc = catF === 'all' || p.cat === catF;
+          var mq = !q || p.name.toLowerCase().indexOf(q) > -1 || p.brand.toLowerCase().indexOf(q) > -1;
+          return mc && mq;
+        });
+        var html = '';
+        list.forEach(function (p) {
+          var tags = p.tags.map(function (t) { return '<span class="tag t-' + t + '">' + t + '</span>'; }).join(' ');
+          html += '<tr>';
+          html += '<td><div class="prow">' + thumbHTML(p) + '<div><div class="pname">' + p.name + '</div><div class="pbrand">' + p.brand + '</div></div></div></td>';
+          html += '<td><div class="price-n">' + p.price.toLocaleString() + (L === 'ar' ? ' ج' : ' EGP') + '</div></td>';
+          html += '<td>' + (p.op ? '<div class="price-o">' + p.op.toLocaleString() + '</div>' : '<span style="color:var(--text3)">—</span>') + '</td>';
+          html += '<td><span style="font-size:11px;font-family:var(--mono);color:var(--text3)">' + p.cat + '</span></td>';
+          html += '<td><div style="display:flex;flex-wrap:wrap;gap:3px">' + tags + '</div></td>';
+          html += '<td>' + stockHTML(p.stock) + '</td>';
+          html += '<td><label class="tgl"><input type="checkbox"' + (p.vis ? ' checked' : '') + ' onchange="toggleVis(' + p.id + ',this)"><span class="tgl-sl"></span></label></td>';
+          html += '<td><div class="acts"><button class="act e" onclick="openEdit(' + p.id + ')" title="Edit">✏️</button><button class="act i" onclick="openImgMgr(' + p.id + ')" title="Images">🖼️</button><button class="act d" onclick="askDel(' + p.id + ')" title="Delete">🗑️</button></div></td>';
+          html += '</tr>';
+        });
+        document.getElementById('prods-tbody').innerHTML = html;
+      }
+
+      function toggleVis(id, cb) {
+        var p = prods.find(function (x) { return x.id === id; });
+        if (!p) return;
+        p.vis = cb.checked;
+        toast(p.vis ? tr('Product visible now') : tr('Product hidden'), p.vis ? 's' : 'i');
+        renderDash();
+      }
+
+      // ══════════════════════════════════════
+      //  CONFIRM DELETE
+      // ══════════════════════════════════════
+      function askDel(id) {
+        confirmCB = function () {
+          prods = prods.filter(function (p) { return p.id !== id; });
+          renderTable(); renderDash();
+          toast(tr('🗑 Deleted'), 'i');
+          closeConfirm();
+        };
+        document.getElementById('ci').textContent = '🗑️';
+        document.getElementById('ct').textContent = tr('Delete this product?');
+        document.getElementById('cs').textContent = tr('Cannot be undone.');
+        document.getElementById('cc-no').textContent = tr('Cancel');
+        document.getElementById('cc-yes').textContent = tr('Delete');
+        document.getElementById('confirm-overlay').classList.add('on');
+      }
+      document.getElementById('cc-yes').addEventListener('click', function () { if (confirmCB) confirmCB(); });
+      document.getElementById('cc-no').addEventListener('click', closeConfirm);
+      document.getElementById('confirm-overlay').addEventListener('click', function (e) { if (e.target === this) closeConfirm(); });
+      function closeConfirm() { document.getElementById('confirm-overlay').classList.remove('on'); confirmCB = null; }
+
+      // ══════════════════════════════════════
+      //  ADD / EDIT MODAL
+      // ══════════════════════════════════════
+      function buildForm(p) {
+        var v = p || { name: '', brand: '', price: '', op: '', ram: '', storage: '', screen: '', cpu: '', gpu: '', weight: '', bat: '', cat: 'apple', stock: 'ok', tags: [], e: '💻', rating: 4.5 };
+        var cats = ['apple', 'dell', 'hp', 'lenovo', 'asus', 'msi', 'gaming', 'business', 'other'];
+        var stockOpts = [{ v: 'ok', l: tr('Available') }, { v: 'low', l: tr('Low Stock') }, { v: 'out', l: tr('Out of Stock') }];
+        var catOpts = cats.map(function (c) { return '<option value="' + c + '"' + (v.cat === c ? ' selected' : '') + '>' + c + '</option>'; }).join('');
+        var stOpts = stockOpts.map(function (o) { return '<option value="' + o.v + '"' + (v.stock === o.v ? ' selected' : '') + '>' + o.l + '</option>'; }).join('');
+        var tagCks = ['new', 'hot', 'sale', 'best'].map(function (tg) {
+          return '<input type="checkbox" class="tchk" id="tg_' + tg + '" value="' + tg + '"' + (v.tags.indexOf(tg) > -1 ? ' checked' : '') + '><label class="tchk-lbl" for="tg_' + tg + '">' + tg + '</label>';
+        }).join('');
+        return '<div class="fgrid">'
+          + '<div class="fsec">' + tr('PRODUCT INFO') + '</div>'
+          + '<div class="fg"><label>' + tr('Product Name') + ' *</label><input type="text" id="f-name" value="' + (v.name || '') + '" placeholder="MacBook Air M3"></div>'
+          + '<div class="fg"><label>' + tr('Brand') + '</label><input type="text" id="f-brand" value="' + (v.brand || '') + '" placeholder="Apple"></div>'
+          + '<div class="fg"><label>' + tr('Price (EGP)') + ' *</label><input type="number" id="f-price" value="' + (v.price || '') + '" placeholder="49999"></div>'
+          + '<div class="fg"><label>' + tr('Old Price (opt)') + '</label><input type="number" id="f-op" value="' + (v.op || '') + '"></div>'
+          + '<div class="fsec">' + tr('SPECS') + '</div>'
+          + '<div class="fg"><label>' + tr('CPU') + '</label><input type="text" id="f-cpu" value="' + (v.cpu || '') + '"></div>'
+          + '<div class="fg"><label>' + tr('RAM') + '</label><input type="text" id="f-ram" value="' + (v.ram || '') + '"></div>'
+          + '<div class="fg"><label>' + tr('Storage') + '</label><input type="text" id="f-storage" value="' + (v.storage || '') + '"></div>'
+          + '<div class="fg"><label>' + tr('Screen') + '</label><input type="text" id="f-screen" value="' + (v.screen || '') + '"></div>'
+          + '<div class="fg"><label>' + tr('GPU') + '</label><input type="text" id="f-gpu" value="' + (v.gpu || '') + '"></div>'
+          + '<div class="fg"><label>' + tr('Weight') + '</label><input type="text" id="f-weight" value="' + (v.weight || '') + '"></div>'
+          + '<div class="fg"><label>' + tr('Battery') + '</label><input type="text" id="f-bat" value="' + (v.bat || '') + '"></div>'
+          + '<div class="fg"><label>' + tr('Rating') + '</label><input type="number" id="f-rating" value="' + (v.rating || 4.5) + '" step="0.1" min="1" max="5"></div>'
+          + '<div class="fsec">' + tr('TAGS & STATUS') + '</div>'
+          + '<div class="fg"><label>' + tr('Category') + '</label><select id="f-cat">' + catOpts + '</select></div>'
+          + '<div class="fg"><label>' + tr('Stock Status') + '</label><select id="f-stock">' + stOpts + '</select></div>'
+          + '<div class="fg"><label>' + tr('Emoji') + '</label><input type="text" id="f-emoji" value="' + (v.e || '💻') + '" style="font-size:22px;text-align:center"></div>'
+          + '<div class="fg span2"><label>' + tr('Tags') + '</label><div class="tchk-wrap">' + tagCks + '</div></div>'
+          + '</div>';
+      }
+
+      function openAdd() {
+        editId = null;
+        document.getElementById('modal-icon').textContent = '➕';
+        document.getElementById('modal-title').textContent = tr('Add New Product');
+        document.getElementById('modal-body').innerHTML = buildForm(null);
+        document.getElementById('modal-ft').innerHTML =
+          '<button class="tbtn tbtn-ghost" id="mft-cancel">' + tr('Cancel') + '</button>' +
+          '<button class="tbtn tbtn-primary" id="mft-save">' + tr('Add') + '</button>';
+        document.getElementById('mft-cancel').addEventListener('click', closeModal);
+        document.getElementById('mft-save').addEventListener('click', saveProd);
+        openModal();
+      }
+
+      function openEdit(id) {
+        editId = id;
+        var p = prods.find(function (x) { return x.id === id; });
+        document.getElementById('modal-icon').textContent = '✏️';
+        document.getElementById('modal-title').textContent = tr('Edit Product') + ' — ' + p.name;
+        document.getElementById('modal-body').innerHTML = buildForm(p);
+        document.getElementById('modal-ft').innerHTML =
+          '<button class="tbtn tbtn-ghost" id="mft-cancel">' + tr('Cancel') + '</button>' +
+          '<button class="tbtn tbtn-primary" id="mft-save">' + tr('Save Changes') + '</button>';
+        document.getElementById('mft-cancel').addEventListener('click', closeModal);
+        document.getElementById('mft-save').addEventListener('click', saveProd);
+        openModal();
+      }
+
+      function saveProd() {
+        var name = (document.getElementById('f-name').value || '').trim();
+        var price = parseFloat(document.getElementById('f-price').value);
+        if (!name || !price) { toast(tr('⚠️ Name & price required'), 'e'); return; }
+        var tags = [];
+        document.querySelectorAll('.tchk:checked').forEach(function (c) { tags.push(c.value); });
+        var data = {
+          name: name,
+          brand: document.getElementById('f-brand').value,
+          price: price,
+          op: parseFloat(document.getElementById('f-op').value) || null,
+          cpu: document.getElementById('f-cpu').value,
+          ram: document.getElementById('f-ram').value,
+          storage: document.getElementById('f-storage').value,
+          screen: document.getElementById('f-screen').value,
+          gpu: document.getElementById('f-gpu').value,
+          weight: document.getElementById('f-weight').value,
+          bat: document.getElementById('f-bat').value,
+          cat: document.getElementById('f-cat').value,
+          stock: document.getElementById('f-stock').value,
+          e: document.getElementById('f-emoji').value || '💻',
+          rating: parseFloat(document.getElementById('f-rating').value) || 4.5,
+          rev: 0, tags: tags, vis: true
+        };
+        if (editId !== null) {
+          var idx = prods.findIndex(function (x) { return x.id === editId; });
+          prods[idx] = Object.assign(prods[idx], data);
+          toast(tr('✅ Changes saved'), 's');
+        } else {
+          data.id = nid++;
+          data.imgs = [];
+          prods.push(data);
+          toast(tr('✅ Product added'), 's');
+        }
+        closeModal(); renderTable(); renderDash();
+      }
+
+      // ══════════════════════════════════════
+      //  IMAGE MANAGER
+      // ══════════════════════════════════════
+      function openImgMgr(id) {
+        var p = prods.find(function (x) { return x.id === id; });
+        document.getElementById('modal-icon').textContent = '🖼️';
+        document.getElementById('modal-title').textContent = tr('Product Images') + ' — ' + p.name;
+        document.getElementById('modal-body').innerHTML = buildImgMgr(p);
+        document.getElementById('modal-ft').innerHTML =
+          '<button class="tbtn tbtn-ghost" id="mft-close">' + tr('Close') + '</button>';
+        document.getElementById('mft-close').addEventListener('click', closeModal);
+        slIdx[id] = 0;
+        openModal();
+      }
+
+      function buildImgMgr(p) {
+        var has = p.imgs && p.imgs.length > 0;
+        var html = '<div class="upload-zone" onclick="">'
+          + '<span class="uz-icon">📁</span>'
+          + '<div class="uz-lbl">' + tr('Click to upload or drag here') + '</div>'
+          + '<div class="uz-sub">' + tr('PNG, JPG, WEBP — Multiple files') + '</div>'
+          + '<input type="file" accept="image/*" multiple onchange="handleUpload(event,' + p.id + ')">'
+          + '</div>';
+        html += '<div class="img-grid" id="ig-' + p.id + '">' + imgPreviews(p) + '</div>';
+        if (has) {
+          html += '<div style="margin-top:14px">'
+            + '<div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">' + tr('Slider Preview') + '</div>'
+            + '<div class="slider-wrap"><div class="slider-stage">'
+            + '<img src="' + p.imgs[0] + '" id="sl-img-' + p.id + '">';
+          if (p.imgs.length > 1) {
+            html += '<button class="sl-arr prv" onclick="slideGo(' + p.id + ',-1)">›</button>';
+            html += '<button class="sl-arr nxt" onclick="slideGo(' + p.id + ',1)">‹</button>';
+            html += '<div class="sl-count" id="sl-cnt-' + p.id + '">1 / ' + p.imgs.length + '</div>';
+          }
+          html += '</div>';
+          if (p.imgs.length > 1) {
+            html += '<div class="sl-dots" id="sl-dots-' + p.id + '">';
+            p.imgs.forEach(function (_, i) {
+              html += '<button class="sl-dot' + (i === 0 ? ' on' : '') + '" onclick="slideSet(' + p.id + ',' + i + ')"></button>';
+            });
+            html += '</div>';
+          }
+          html += '</div>';
+          html += '<div style="font-size:11px;color:var(--text3);margin-top:8px;text-align:center">' + tr('Click thumbnail to set as main') + '</div>';
+          html += '</div>';
+        }
+        return html;
+      }
+
+      function imgPreviews(p) {
+        if (!p.imgs || !p.imgs.length) return '<p style="font-size:12px;color:var(--text3);margin-top:10px">' + tr('No images — upload above') + '</p>';
+        return p.imgs.map(function (src, i) {
+          return '<div class="img-item' + (i === 0 ? ' main' : '') + '" onclick="setMain(' + p.id + ',' + i + ')" title="' + tr('Click thumbnail to set as main') + '">'
+            + '<img src="' + src + '">'
+            + '<button class="img-del" onclick="event.stopPropagation();rmImg(' + p.id + ',' + i + ')">✕</button>'
+            + (i === 0 ? '<span class="img-main-badge">' + tr('MAIN') + '</span>' : '')
+            + '</div>';
+        }).join('');
+      }
+
+      function handleUpload(e, pid) {
+        var files = Array.from(e.target.files);
+        var p = prods.find(function (x) { return x.id === pid; });
+        if (!p) return;
+        var done = 0;
+        files.forEach(function (f) {
+          var r = new FileReader();
+          r.onload = function (ev) {
+            p.imgs.push(ev.target.result);
+            done++;
+            if (done === files.length) {
+              openImgMgr(pid);
+              renderTable();
+              toast(tr('✅ Images uploaded'), 's');
+            }
+          };
+          r.readAsDataURL(f);
+        });
+      }
+
+      function rmImg(pid, idx) {
+        var p = prods.find(function (x) { return x.id === pid; });
+        if (!p) return;
+        p.imgs.splice(idx, 1);
+        var el = document.getElementById('ig-' + pid);
+        if (el) el.innerHTML = imgPreviews(p);
+        renderTable();
+        openImgMgr(pid);
+      }
+
+      function setMain(pid, idx) {
+        var p = prods.find(function (x) { return x.id === pid; });
+        if (!p || idx === 0) return;
+        var img = p.imgs.splice(idx, 1)[0];
+        p.imgs.unshift(img);
+        openImgMgr(pid); renderTable();
+        toast(tr('✅ Main image set'), 's');
+      }
+
+      function slideSet(pid, idx) {
+        var p = prods.find(function (x) { return x.id === pid; });
+        if (!p) return;
+        slIdx[pid] = idx;
+        var img = document.getElementById('sl-img-' + pid);
+        if (img) img.src = p.imgs[idx];
+        var cnt = document.getElementById('sl-cnt-' + pid);
+        if (cnt) cnt.textContent = (idx + 1) + ' / ' + p.imgs.length;
+        var dots = document.querySelectorAll('#sl-dots-' + pid + ' .sl-dot');
+        dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+      }
+      function slideGo(pid, dir) {
+        var p = prods.find(function (x) { return x.id === pid; });
+        if (!p) return;
+        var cur = slIdx[pid] || 0;
+        slideSet(pid, (cur + dir + p.imgs.length) % p.imgs.length);
+      }
+
+      // ══════════════════════════════════════
+      //  MODAL OPEN / CLOSE
+      // ══════════════════════════════════════
+      function openModal() { document.getElementById('overlay').classList.add('on'); }
+      function closeModal() { document.getElementById('overlay').classList.remove('on'); }
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('overlay').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+
+      // ══════════════════════════════════════
+      //  TOAST
+      // ══════════════════════════════════════
+      function toast(msg, type) {
+        type = type || 'i';
+        var stack = document.getElementById('toast-stack');
+        var el = document.createElement('div');
+        el.className = 'tst ' + type;
+        el.textContent = msg;
+        stack.appendChild(el);
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { el.classList.add('in'); });
+        });
+        setTimeout(function () {
+          el.classList.remove('in');
+          setTimeout(function () { el.remove(); }, 320);
+        }, 3000);
+      }
+
+      // ══════════════════════════════════════
+      //  WIRE TOP BUTTONS
+      // ══════════════════════════════════════
+      document.getElementById('top-add-btn').addEventListener('click', openAdd);
+      document.getElementById('add-prod-btn').addEventListener('click', openAdd);
+      document.getElementById('preview-btn').addEventListener('click', function () {
+        toast(L === 'ar' ? '🔗 افتح ملف الموقع في المتصفح' : '🔗 Open site HTML file in browser', 'i');
+      });
+      document.getElementById('save-hero-btn').addEventListener('click', function () { toast(tr('✅ Saved'), 's'); });
+      document.getElementById('save-ban-btn').addEventListener('click', function () { toast(tr('✅ Saved'), 's'); });
+      document.getElementById('save-set-btn').addEventListener('click', function () { toast(tr('✅ Saved'), 's'); });
+      document.getElementById('btn-view-all').addEventListener('click', function () { goto('products'); });
+      document.getElementById('qa-add').addEventListener('click', function () { openAdd(); });
+      document.getElementById('qa-view').addEventListener('click', function () { goto('products'); });
+      document.getElementById('qa-ban').addEventListener('click', function () { goto('banners'); });
+      document.getElementById('qa-set').addEventListener('click', function () { goto('settings'); });
+      document.getElementById('search-input').addEventListener('input', function () { renderTable(); });
+
+      // ══════════════════════════════════════
+      //  INIT
+      // ══════════════════════════════════════
+      renderDash();
+    </script>
+  </body>
+
+  </html>
